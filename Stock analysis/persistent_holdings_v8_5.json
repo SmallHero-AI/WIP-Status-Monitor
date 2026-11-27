@@ -5,41 +5,11 @@
         "type": "long",
         "strategy": "突破樞軸(Pivot)+RSI轉強 & 8%停利 / 8%停損 (精配型)"
     },
-    "2850_long": {
-        "code": "2850",
-        "name": "新產",
-        "type": "long",
-        "strategy": "EOM動能突破+均線多頭 & 8%停利 / 8%停損 (精配型)"
-    },
-    "2891_long": {
-        "code": "2891",
-        "name": "中信金",
-        "type": "long",
-        "strategy": "突破樞軸(Pivot)+RSI轉強 & 8%停利 / 8%停損 (精配型)"
-    },
     "4441_long": {
         "code": "4441",
         "name": "振大環球",
         "type": "long",
         "strategy": "S1支撐不破+MACD紅柱增長 & 12%停利 / 6%停損 (積極型)"
-    },
-    "1456_short": {
-        "code": "1456",
-        "name": "怡華",
-        "type": "short",
-        "strategy": "雙保險超買：BIAS超買+布林上軌觸及 & 8%停利 / 8%停損 (精配型)"
-    },
-    "2889_long": {
-        "code": "2889",
-        "name": "國票金",
-        "type": "long",
-        "strategy": "中長期多頭+RSI低檔轉強 & 8%停利 / 8%停損 (精配型)"
-    },
-    "2603_long": {
-        "code": "2603",
-        "name": "長榮",
-        "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
     },
     "4569_long": {
         "code": "4569",
@@ -65,28 +35,10 @@
         "type": "long",
         "strategy": "極度超跌共振 (BIAS+RSI+MFI) & 8%停利 / 8%停損 (精配型)"
     },
-    "1708_long": {
-        "code": "1708",
-        "name": "東鹼",
-        "type": "long",
-        "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & RSI過熱(RSI>70)離場"
-    },
     "1325_long": {
         "code": "1325",
         "name": "恆大",
         "type": "long",
         "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 12%停利 / 6%停損 (積極型)"
-    },
-    "2363_long": {
-        "code": "2363",
-        "name": "矽統",
-        "type": "long",
-        "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & MACD柱狀體縮小離場"
-    },
-    "5546_short": {
-        "code": "5546",
-        "name": "永固-KY",
-        "type": "short",
-        "strategy": "跌破樞軸(Pivot)+RSI轉弱 & 8%停利 / 8%停損 (精配型)"
     }
 }
