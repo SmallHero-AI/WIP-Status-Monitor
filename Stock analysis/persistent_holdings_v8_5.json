@@ -58,5 +58,11 @@
         "name": "神達",
         "type": "long",
         "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
+    },
+    "2603_long": {
+        "code": "2603",
+        "name": "長榮",
+        "type": "long",
+        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
     }
 }
