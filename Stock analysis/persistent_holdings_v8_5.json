@@ -47,12 +47,6 @@
         "type": "long",
         "strategy": "布林中軌支撐+MACD紅柱 & 6%停利 / 6%停損 (穩健型)"
     },
-    "2312_long": {
-        "code": "2312",
-        "name": "金寶",
-        "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 6%停利 / 6%停損 (穩健型)"
-    },
     "3706_long": {
         "code": "3706",
         "name": "神達",

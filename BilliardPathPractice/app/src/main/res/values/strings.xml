@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">撞球顆星軌跡練習工具</string>
+    <string name="main_subtitle">幾何顆星反彈練習（1–10 段）• 懸浮輔助尺 • 影像辨識架構</string>
+
+    <string name="btn_open_practice">開啟獨立練習球桌 (1–10 段顆星)</string>
+    <string name="btn_grant_overlay">授予「顯示在其他應用程式上層」權限</string>
+    <string name="btn_start_overlay">啟動懸浮輔助線面板</string>
+    <string name="btn_stop_overlay">關閉懸浮輔助線面板</string>
+    <string name="btn_start_vision_demo">啟動畫面擷取偵測架構 (MediaProjection)</string>
+
+    <string name="overlay_permission_granted">懸浮視窗權限：已授權</string>
+    <string name="overlay_permission_missing">懸浮視窗權限：尚未授權</string>
+
+    <string name="notify_channel_name">撞球輔助線服務</string>
+    <string name="notify_title">顆星反彈練習輔助線運行中</string>
+    <string name="notify_text">點擊控制面板可調整反彈段數 (1–10) 或切換觸控穿透</string>
+</resources>
+
