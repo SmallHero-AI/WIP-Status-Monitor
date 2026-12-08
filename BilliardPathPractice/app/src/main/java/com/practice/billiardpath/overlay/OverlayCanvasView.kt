@@ -147,6 +147,12 @@ class OverlayCanvasView(context: Context) : View(context) {
 
     fun getCurrentTableBounds(): TableBounds = tableBounds
 
+    fun setFullScreenBounds() {
+        if (width <= 0 || height <= 0) return
+        tableBounds = TableBounds(0f, 0f, width.toFloat(), height.toFloat())
+        recalculate()
+    }
+
     fun applyDetectedPositions(cue: Point2D?, target: Point2D?) {
         if (cue != null) cuePos = cue
         if (target != null) targetPos = target
@@ -192,10 +198,13 @@ class OverlayCanvasView(context: Context) : View(context) {
 
         if (tableEditMode && !touchLocked) {
             val r = 16f
-            canvas.drawCircle(tableBounds.left, tableBounds.top, r, cornerHandlePaint)
-            canvas.drawCircle(tableBounds.right, tableBounds.top, r, cornerHandlePaint)
-            canvas.drawCircle(tableBounds.left, tableBounds.bottom, r, cornerHandlePaint)
-            canvas.drawCircle(tableBounds.right, tableBounds.bottom, r, cornerHandlePaint)
+            val inset = 12f
+            val maxX = (width.toFloat() - inset).coerceAtLeast(inset)
+            val maxY = (height.toFloat() - inset).coerceAtLeast(inset)
+            canvas.drawCircle(tableBounds.left.coerceIn(inset, maxX), tableBounds.top.coerceIn(inset, maxY), r, cornerHandlePaint)
+            canvas.drawCircle(tableBounds.right.coerceIn(inset, maxX), tableBounds.top.coerceIn(inset, maxY), r, cornerHandlePaint)
+            canvas.drawCircle(tableBounds.left.coerceIn(inset, maxX), tableBounds.bottom.coerceIn(inset, maxY), r, cornerHandlePaint)
+            canvas.drawCircle(tableBounds.right.coerceIn(inset, maxX), tableBounds.bottom.coerceIn(inset, maxY), r, cornerHandlePaint)
         }
 
         // Draw calculated bank path segments
@@ -257,25 +266,27 @@ class OverlayCanvasView(context: Context) : View(context) {
             }
             MotionEvent.ACTION_MOVE -> {
                 if (activeHandle == Handle.NONE) return false
-                val minSpan = 120f
+                val minSpan = 100f
+                val maxW = width.toFloat().coerceAtLeast(minSpan)
+                val maxH = height.toFloat().coerceAtLeast(minSpan)
                 when (activeHandle) {
-                    Handle.CUE -> cuePos = Point2D(x, y)
-                    Handle.TARGET -> targetPos = Point2D(x, y)
+                    Handle.CUE -> cuePos = Point2D(x.coerceIn(0f, maxW), y.coerceIn(0f, maxH))
+                    Handle.TARGET -> targetPos = Point2D(x.coerceIn(0f, maxW), y.coerceIn(0f, maxH))
                     Handle.TL -> tableBounds = tableBounds.copy(
-                        left = x.coerceAtMost(tableBounds.right - minSpan),
-                        top = y.coerceAtMost(tableBounds.bottom - minSpan)
+                        left = x.coerceIn(0f, tableBounds.right - minSpan),
+                        top = y.coerceIn(0f, tableBounds.bottom - minSpan)
                     )
                     Handle.TR -> tableBounds = tableBounds.copy(
-                        right = x.coerceAtLeast(tableBounds.left + minSpan),
-                        top = y.coerceAtMost(tableBounds.bottom - minSpan)
+                        right = x.coerceIn(tableBounds.left + minSpan, maxW),
+                        top = y.coerceIn(0f, tableBounds.bottom - minSpan)
                     )
                     Handle.BL -> tableBounds = tableBounds.copy(
-                        left = x.coerceAtMost(tableBounds.right - minSpan),
-                        bottom = y.coerceAtLeast(tableBounds.top + minSpan)
+                        left = x.coerceIn(0f, tableBounds.right - minSpan),
+                        bottom = y.coerceIn(tableBounds.top + minSpan, maxH)
                     )
                     Handle.BR -> tableBounds = tableBounds.copy(
-                        right = x.coerceAtLeast(tableBounds.left + minSpan),
-                        bottom = y.coerceAtLeast(tableBounds.top + minSpan)
+                        right = x.coerceIn(tableBounds.left + minSpan, maxW),
+                        bottom = y.coerceIn(tableBounds.top + minSpan, maxH)
                     )
                     Handle.NONE -> Unit
                 }

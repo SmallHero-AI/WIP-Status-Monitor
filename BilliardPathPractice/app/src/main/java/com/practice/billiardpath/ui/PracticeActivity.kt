@@ -33,6 +33,22 @@ class PracticeActivity : AppCompatActivity() {
         val seekBallRadius = findViewById<SeekBar>(R.id.seekBallRadius)
         val switchMirrorGuide = findViewById<SwitchCompat>(R.id.switchMirrorGuide)
         val switchStartFromTarget = findViewById<SwitchCompat>(R.id.switchStartFromTarget)
+        val btnOpenSettings = findViewById<MaterialButton>(R.id.btnOpenSettings)
+        val settingsModal = findViewById<android.view.View>(R.id.settingsModalBackdrop)
+
+        btnOpenSettings.setOnClickListener {
+            settingsModal.visibility = android.view.View.VISIBLE
+        }
+        findViewById<MaterialButton>(R.id.btnCloseSettings).setOnClickListener {
+            settingsModal.visibility = android.view.View.GONE
+        }
+        settingsModal.setOnClickListener {
+            settingsModal.visibility = android.view.View.GONE
+        }
+
+        findViewById<MaterialButton>(R.id.btnFullScreenBounds).setOnClickListener {
+            tableView.setFullScreenBounds()
+        }
 
         tableView.onPathUpdated = { result ->
             val first = result.segments.firstOrNull()
@@ -78,9 +94,24 @@ class PracticeActivity : AppCompatActivity() {
             tableView.startFromTarget = isChecked
         }
 
+        findViewById<SwitchCompat>(R.id.switchTransparentBg).setOnCheckedChangeListener { _, isChecked ->
+            tableView.nearTransparentBg = isChecked
+        }
+
+        findViewById<SwitchCompat>(R.id.switchShowPockets).setOnCheckedChangeListener { _, isChecked ->
+            tableView.showPockets = isChecked
+        }
+
+        findViewById<SwitchCompat>(R.id.switchEditTableBounds).setOnCheckedChangeListener { _, isChecked ->
+            tableView.editTableBounds = isChecked
+        }
+
         findViewById<MaterialButton>(R.id.btnVisionSelfTest).setOnClickListener {
             val snapshot = tableView.renderCleanTableBitmap()
-            val detected = visionDetector.analyze(snapshot)
+            val detected = visionDetector.analyze(
+                snapshot,
+                calibratedTableHint = tableView.getCurrentTableBounds()
+            )
             snapshot.recycle()
             tableView.setVisionOverlay(detected)
             Toast.makeText(this, detected.diagnosticNote, Toast.LENGTH_LONG).show()

@@ -59,7 +59,7 @@ class OverlayGuideService : Service() {
     private var captureManager: ScreenCaptureManager? = null
 
     private var viewsAttached = false
-    private var isCollapsed = false
+    private var isCollapsed = true
 
     override fun onCreate() {
         super.onCreate()
@@ -205,7 +205,11 @@ class OverlayGuideService : Service() {
         btnCollapse.setOnClickListener {
             isCollapsed = !isCollapsed
             panelBody.visibility = if (isCollapsed) View.GONE else View.VISIBLE
-            btnCollapse.text = if (isCollapsed) "展開" else "收合"
+            btnCollapse.text = if (isCollapsed) "⚙ 設定（展開）" else "✕ 收合設定"
+        }
+
+        controlPanelView.findViewById<Button>(R.id.btnFullScreenOverlay).setOnClickListener {
+            overlayCanvasView.setFullScreenBounds()
         }
 
         val seekBounces = controlPanelView.findViewById<SeekBar>(R.id.seekOverlayBounces)

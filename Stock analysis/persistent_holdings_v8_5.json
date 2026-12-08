@@ -29,12 +29,6 @@
         "type": "long",
         "strategy": "極度超跌共振 (BIAS+RSI+MFI) & 波段追蹤：ATR追蹤停損 (最高價拉回3*ATR離場)"
     },
-    "2444_long": {
-        "code": "2444",
-        "name": "兆勁",
-        "type": "long",
-        "strategy": "極度超跌共振 (BIAS+RSI+MFI) & 8%停利 / 8%停損 (精配型)"
-    },
     "1325_long": {
         "code": "1325",
         "name": "恆大",

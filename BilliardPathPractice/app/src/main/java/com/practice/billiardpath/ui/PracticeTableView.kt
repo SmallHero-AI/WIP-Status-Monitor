@@ -47,16 +47,35 @@ class PracticeTableView @JvmOverloads constructor(
             recalculate()
         }
 
+    var showPockets: Boolean = false
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    var nearTransparentBg: Boolean = true
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    var editTableBounds: Boolean = true
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     var onPathUpdated: ((BankPathResult) -> Unit)? = null
 
     private var tableBounds = TableBounds(0f, 0f, 100f, 100f)
+    private var defaultTableBounds = TableBounds(0f, 0f, 100f, 100f)
     private var cuePos = Point2D(0f, 0f)
     private var targetPos = Point2D(0f, 0f)
     private var initialized = false
     private var pathResult: BankPathResult? = null
     private var visionOverlay: DetectedTableState? = null
 
-    private enum class DragTarget { NONE, CUE, TARGET }
+    private enum class DragTarget { NONE, CUE, TARGET, TL, TR, BL, BR }
     private var activeDrag = DragTarget.NONE
 
     private val woodPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -65,6 +84,14 @@ class PracticeTableView @JvmOverloads constructor(
     }
     private val feltPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#0B5D3B")
+        style = Paint.Style.FILL
+    }
+    private val transparentFeltPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.argb(30, 16, 185, 129)
+        style = Paint.Style.FILL
+    }
+    private val cornerHandlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#38BDF8")
         style = Paint.Style.FILL
     }
     private val railBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -167,9 +194,9 @@ class PracticeTableView @JvmOverloads constructor(
 
         val left = (w - tableW) / 2f
         val top = (h - tableH) / 2f
-        tableBounds = TableBounds(left, top, left + tableW, top + tableH)
-
+        defaultTableBounds = TableBounds(left, top, left + tableW, top + tableH)
         if (!initialized) {
+            tableBounds = defaultTableBounds
             resetBalls()
             initialized = true
         } else {
@@ -179,6 +206,7 @@ class PracticeTableView @JvmOverloads constructor(
     }
 
     fun resetBalls() {
+        tableBounds = defaultTableBounds
         cuePos = Point2D(
             tableBounds.left + tableBounds.width * 0.28f,
             tableBounds.top + tableBounds.height * 0.62f
@@ -191,10 +219,20 @@ class PracticeTableView @JvmOverloads constructor(
         recalculate()
     }
 
+    fun setFullScreenBounds() {
+        if (width <= 0 || height <= 0) return
+        tableBounds = TableBounds(0f, 0f, width.toFloat(), height.toFloat())
+        clampBallsToTable()
+        visionOverlay = null
+        recalculate()
+    }
+
     fun setVisionOverlay(state: DetectedTableState?) {
         visionOverlay = state
         invalidate()
     }
+
+    fun getCurrentTableBounds(): TableBounds = tableBounds
 
     fun renderCleanTableBitmap(): Bitmap {
         val prevVision = visionOverlay
@@ -236,36 +274,59 @@ class PracticeTableView @JvmOverloads constructor(
         super.onDraw(canvas)
         if (!tableBounds.isValid()) return
 
-        // Wood frame around playing surface
         val frameMargin = 28f
-        val woodRect = RectF(
-            tableBounds.left - frameMargin,
-            tableBounds.top - frameMargin,
-            tableBounds.right + frameMargin,
-            tableBounds.bottom + frameMargin
-        )
-        canvas.drawRoundRect(woodRect, 20f, 20f, woodPaint)
-
-        // Felt surface
         val feltRect = RectF(tableBounds.left, tableBounds.top, tableBounds.right, tableBounds.bottom)
-        canvas.drawRect(feltRect, feltPaint)
-        canvas.drawRect(feltRect, railBorderPaint)
+        if (nearTransparentBg) {
+            canvas.drawRect(feltRect, transparentFeltPaint)
+            canvas.drawRect(feltRect, railBorderPaint)
+        } else {
+            // Wood frame around playing surface
+            val woodRect = RectF(
+                tableBounds.left - frameMargin,
+                tableBounds.top - frameMargin,
+                tableBounds.right + frameMargin,
+                tableBounds.bottom + frameMargin
+            )
+            canvas.drawRoundRect(woodRect, 20f, 20f, woodPaint)
 
-        // Diamond sights along top & bottom rails
-        for (i in 1..7) {
-            if (i == 4) continue
-            val sx = tableBounds.left + tableBounds.width * (i / 8f)
-            canvas.drawCircle(sx, tableBounds.top - frameMargin * 0.5f, 4f, sightPaint)
-            canvas.drawCircle(sx, tableBounds.bottom + frameMargin * 0.5f, 4f, sightPaint)
+            // Felt surface
+            canvas.drawRect(feltRect, feltPaint)
+            canvas.drawRect(feltRect, railBorderPaint)
+
+            // Diamond sights along top & bottom rails
+            for (i in 1..7) {
+                if (i == 4) continue
+                val sx = tableBounds.left + tableBounds.width * (i / 8f)
+                canvas.drawCircle(sx, tableBounds.top - frameMargin * 0.5f, 4f, sightPaint)
+                canvas.drawCircle(sx, tableBounds.bottom + frameMargin * 0.5f, 4f, sightPaint)
+            }
         }
 
-        // 6 pockets
-        val pocketR = 20f
-        val pocketXs = floatArrayOf(tableBounds.left, (tableBounds.left + tableBounds.right) / 2f, tableBounds.right)
-        val pocketYs = floatArrayOf(tableBounds.top, tableBounds.bottom)
-        for (py in pocketYs) {
-            for (px in pocketXs) {
-                canvas.drawCircle(px, py, pocketR, pocketPaint)
+        // Optional 6 pockets
+        if (showPockets) {
+            val pocketR = 20f
+            val pocketXs = floatArrayOf(tableBounds.left, (tableBounds.left + tableBounds.right) / 2f, tableBounds.right)
+            val pocketYs = floatArrayOf(tableBounds.top, tableBounds.bottom)
+            for (py in pocketYs) {
+                for (px in pocketXs) {
+                    canvas.drawCircle(px, py, pocketR, pocketPaint)
+                }
+            }
+        }
+
+        if (editTableBounds) {
+            val hr = 15f
+            val inset = 12f
+            val maxX = (width.toFloat() - inset).coerceAtLeast(inset)
+            val maxY = (height.toFloat() - inset).coerceAtLeast(inset)
+            val corners = arrayOf(
+                Point2D(tableBounds.left.coerceIn(inset, maxX), tableBounds.top.coerceIn(inset, maxY)),
+                Point2D(tableBounds.right.coerceIn(inset, maxX), tableBounds.top.coerceIn(inset, maxY)),
+                Point2D(tableBounds.left.coerceIn(inset, maxX), tableBounds.bottom.coerceIn(inset, maxY)),
+                Point2D(tableBounds.right.coerceIn(inset, maxX), tableBounds.bottom.coerceIn(inset, maxY))
+            )
+            for (c in corners) {
+                canvas.drawCircle(c.x, c.y, hr, cornerHandlePaint)
             }
         }
 
@@ -346,6 +407,10 @@ class PracticeTableView @JvmOverloads constructor(
                 activeDrag = when {
                     distCue <= hitRadius && distCue <= distTarget -> DragTarget.CUE
                     distTarget <= hitRadius -> DragTarget.TARGET
+                    editTableBounds && hypot(x - tableBounds.left, y - tableBounds.top) <= hitRadius -> DragTarget.TL
+                    editTableBounds && hypot(x - tableBounds.right, y - tableBounds.top) <= hitRadius -> DragTarget.TR
+                    editTableBounds && hypot(x - tableBounds.left, y - tableBounds.bottom) <= hitRadius -> DragTarget.BL
+                    editTableBounds && hypot(x - tableBounds.right, y - tableBounds.bottom) <= hitRadius -> DragTarget.BR
                     else -> DragTarget.NONE
                 }
                 return activeDrag != DragTarget.NONE
@@ -353,15 +418,36 @@ class PracticeTableView @JvmOverloads constructor(
             MotionEvent.ACTION_MOVE -> {
                 if (activeDrag == DragTarget.NONE) return false
                 val margin = ballRadius.coerceAtLeast(8f)
-                val clamped = Point2D(
-                    x.coerceIn(tableBounds.left + margin, tableBounds.right - margin),
-                    y.coerceIn(tableBounds.top + margin, tableBounds.bottom - margin)
-                )
-                if (activeDrag == DragTarget.CUE) {
-                    cuePos = clamped
-                } else {
-                    targetPos = clamped
+                val minSpan = 100f
+                val pad = 0f
+                when (activeDrag) {
+                    DragTarget.CUE -> cuePos = Point2D(
+                        x.coerceIn(tableBounds.left + margin, tableBounds.right - margin),
+                        y.coerceIn(tableBounds.top + margin, tableBounds.bottom - margin)
+                    )
+                    DragTarget.TARGET -> targetPos = Point2D(
+                        x.coerceIn(tableBounds.left + margin, tableBounds.right - margin),
+                        y.coerceIn(tableBounds.top + margin, tableBounds.bottom - margin)
+                    )
+                    DragTarget.TL -> tableBounds = tableBounds.copy(
+                        left = x.coerceIn(pad, tableBounds.right - minSpan),
+                        top = y.coerceIn(pad, tableBounds.bottom - minSpan)
+                    )
+                    DragTarget.TR -> tableBounds = tableBounds.copy(
+                        right = x.coerceIn(tableBounds.left + minSpan, width - pad),
+                        top = y.coerceIn(pad, tableBounds.bottom - minSpan)
+                    )
+                    DragTarget.BL -> tableBounds = tableBounds.copy(
+                        left = x.coerceIn(pad, tableBounds.right - minSpan),
+                        bottom = y.coerceIn(tableBounds.top + minSpan, height - pad)
+                    )
+                    DragTarget.BR -> tableBounds = tableBounds.copy(
+                        right = x.coerceIn(tableBounds.left + minSpan, width - pad),
+                        bottom = y.coerceIn(tableBounds.top + minSpan, height - pad)
+                    )
+                    DragTarget.NONE -> Unit
                 }
+                clampBallsToTable()
                 visionOverlay = null
                 recalculate()
                 return true
