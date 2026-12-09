@@ -39,7 +39,7 @@
         "code": "2330",
         "name": "台積電",
         "type": "long",
-        "strategy": "布林中軌支撐+MACD紅柱 & 6%停利 / 6%停損 (穩健型)"
+        "strategy": "動能共振：EOM突破+MACD>0+RSI>50 & 10%停利 / 6%停損 (波段型)"
     },
     "3706_long": {
         "code": "3706",
@@ -50,6 +50,18 @@
     "2603_long": {
         "code": "2603",
         "name": "長榮",
+        "type": "long",
+        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
+    },
+    "4148_short": {
+        "code": "4148",
+        "name": "全宇生技-KY",
+        "type": "short",
+        "strategy": "R1壓力不破+MACD綠柱增長 & 10%停利 / 6%停損 (波段型)"
+    },
+    "6136_long": {
+        "code": "6136",
+        "name": "富爾特",
         "type": "long",
         "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
     }
