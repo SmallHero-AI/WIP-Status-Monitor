@@ -1,21 +1,9 @@
 {
-    "2488_long": {
-        "code": "2488",
-        "name": "漢平",
-        "type": "long",
-        "strategy": "突破樞軸(Pivot)+RSI轉強 & 8%停利 / 8%停損 (精配型)"
-    },
     "4441_long": {
         "code": "4441",
         "name": "振大環球",
         "type": "long",
         "strategy": "S1支撐不破+MACD紅柱增長 & 12%停利 / 6%停損 (積極型)"
-    },
-    "4569_long": {
-        "code": "4569",
-        "name": "六方科-KY",
-        "type": "long",
-        "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 波段追蹤：ATR追蹤停損 (最高價拉回3*ATR離場)"
     },
     "1476_short": {
         "code": "1476",
@@ -35,12 +23,6 @@
         "type": "long",
         "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 12%停利 / 6%停損 (積極型)"
     },
-    "2330_long": {
-        "code": "2330",
-        "name": "台積電",
-        "type": "long",
-        "strategy": "動能共振：EOM突破+MACD>0+RSI>50 & 10%停利 / 6%停損 (波段型)"
-    },
     "3706_long": {
         "code": "3706",
         "name": "神達",
@@ -51,18 +33,24 @@
         "code": "2603",
         "name": "長榮",
         "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
+        "strategy": "S1支撐不破+MACD紅柱增長 & 10%停利 / 6%停損 (波段型)"
     },
     "4148_short": {
         "code": "4148",
         "name": "全宇生技-KY",
         "type": "short",
-        "strategy": "R1壓力不破+MACD綠柱增長 & 10%停利 / 6%停損 (波段型)"
+        "strategy": "R1壓力不破+MACD綠柱增長 & 8%停利 / 8%停損 (精配型)"
     },
     "6136_long": {
         "code": "6136",
         "name": "富爾特",
         "type": "long",
         "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
+    },
+    "1470_long": {
+        "code": "1470",
+        "name": "大統新創",
+        "type": "long",
+        "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 8%停利 / 8%停損 (精配型)"
     }
 }
