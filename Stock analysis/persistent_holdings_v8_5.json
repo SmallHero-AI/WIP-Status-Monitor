@@ -33,13 +33,13 @@
         "code": "2603",
         "name": "長榮",
         "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 10%停利 / 6%停損 (波段型)"
+        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
     },
     "4148_short": {
         "code": "4148",
         "name": "全宇生技-KY",
         "type": "short",
-        "strategy": "R1壓力不破+MACD綠柱增長 & 8%停利 / 8%停損 (精配型)"
+        "strategy": "R1壓力不破+MACD綠柱增長 & 10%停利 / 6%停損 (波段型)"
     },
     "6136_long": {
         "code": "6136",
