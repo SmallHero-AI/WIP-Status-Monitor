@@ -23,23 +23,17 @@
         "type": "long",
         "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 12%停利 / 6%停損 (積極型)"
     },
-    "3706_long": {
-        "code": "3706",
-        "name": "神達",
-        "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
-    },
     "2603_long": {
         "code": "2603",
         "name": "長榮",
         "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
+        "strategy": "S1支撐不破+MACD紅柱增長 & 6%停利 / 6%停損 (穩健型)"
     },
     "4148_short": {
         "code": "4148",
         "name": "全宇生技-KY",
         "type": "short",
-        "strategy": "R1壓力不破+MACD綠柱增長 & 10%停利 / 6%停損 (波段型)"
+        "strategy": "R1壓力不破+MACD綠柱增長 & 8%停利 / 8%停損 (精配型)"
     },
     "6136_long": {
         "code": "6136",
@@ -52,5 +46,11 @@
         "name": "大統新創",
         "type": "long",
         "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 8%停利 / 8%停損 (精配型)"
+    },
+    "4562_short": {
+        "code": "4562",
+        "name": "穎漢",
+        "type": "short",
+        "strategy": "雙保險超買：BIAS超買+布林上軌觸及 & 6%停利 / 6%停損 (穩健型)"
     }
 }
