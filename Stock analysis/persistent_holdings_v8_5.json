@@ -47,10 +47,10 @@
         "type": "long",
         "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 8%停利 / 8%停損 (精配型)"
     },
-    "4562_short": {
-        "code": "4562",
-        "name": "穎漢",
-        "type": "short",
-        "strategy": "雙保險超買：BIAS超買+布林上軌觸及 & 6%停利 / 6%停損 (穩健型)"
+    "2488_long": {
+        "code": "2488",
+        "name": "漢平",
+        "type": "long",
+        "strategy": "突破樞軸(Pivot)+RSI轉強 & 8%停利 / 8%停損 (精配型)"
     }
 }

@@ -310,5 +310,11 @@
     "fingerprint": "2026-12-21_entry:_exit:2382,4562",
     "entries_count": 0,
     "exits_count": 2
+  },
+  "2026-12-22": {
+    "sent_time": "2026-12-22 17:30:00",
+    "fingerprint": "2026-12-22_entry:2488_exit:2382",
+    "entries_count": 1,
+    "exits_count": 1
   }
 }
