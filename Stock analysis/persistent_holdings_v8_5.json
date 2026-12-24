@@ -17,17 +17,11 @@
         "type": "long",
         "strategy": "極度超跌共振 (BIAS+RSI+MFI) & 波段追蹤：ATR追蹤停損 (最高價拉回3*ATR離場)"
     },
-    "1325_long": {
-        "code": "1325",
-        "name": "恆大",
-        "type": "long",
-        "strategy": "雙保險超跌：BIAS超賣+布林下軌觸及 & 12%停利 / 6%停損 (積極型)"
-    },
     "2603_long": {
         "code": "2603",
         "name": "長榮",
         "type": "long",
-        "strategy": "S1支撐不破+MACD紅柱增長 & 6%停利 / 6%停損 (穩健型)"
+        "strategy": "S1支撐不破+MACD紅柱增長 & 8%停利 / 8%停損 (精配型)"
     },
     "4148_short": {
         "code": "4148",
